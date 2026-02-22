@@ -1,0 +1,24 @@
+{换手率移动均线公式 - 基础版}
+
+{参数设置}
+N1:=5;    {短期均线周期}
+N2:=10;   {中期均线周期}
+N3:=20;   {长期均线周期}
+
+{计算换手率}
+HS:=VOL/CAPITAL*100;
+
+{计算移动均线}
+MAHS1:MA(HS,N1),COLORRED,LINETHICK2;      {5日换手率均线}
+MAHS2:MA(HS,N2),COLORGREEN,LINETHICK1;    {10日换手率均线}
+MAHS3:MA(HS,N3),COLORBLUE,LINETHICK1;     {20日换手率均线}
+
+{显示当前换手率}
+换手率:HS,NODRAW;
+
+{金叉死叉标记}
+金叉:CROSS(MAHS1,MAHS2),NODRAW;
+死叉:CROSS(MAHS2,MAHS1),NODRAW;
+
+DRAWICON(金叉,MAHS1,1);  {金叉画红箭头}
+DRAWICON(死叉,MAHS1,2);  {死叉画绿箭头}
